@@ -1,0 +1,7 @@
+@use "sass:map";
+
+@layer utilities {
+  .u-text-accent {
+    color: map.get($theme-colors, "accent");
+  }
+}

@@ -1,0 +1,17 @@
+// Variables y overrides de Bootstrap
+@import "variables";
+
+// Organización de las capas
+@import "layers";
+
+// Bootstrap en Sass (necesario cargar después de los overridess)
+@import "bootstrap";
+
+// Estilos del proyecto
+@import "base";
+@import "layout";
+@import "components";
+@import "pages";
+
+// Utilidades generales
+@import "utilities";

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Jornadas de Cocina Tradicional – Contacto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/styles/main.scss" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+
+          <img src="./assets/images/logo-jornadas.png" alt="Logo Jornadas de Cocina Tradicional"
+            class="brand-logo me-2" />
+
+          Cocina en Toledo
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="ponentes.html">Ponentes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="articulo.html">Artículo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-hero u-section-padding">
+      <div class="container contact-hero__container">
+        <div class="contact-hero__content">
+          <h1 class="contact-hero__title mb-3">
+            ¿Quieres participar en las próximas jornadas?
+          </h1>
+          <p class="contact-hero__text mb-4">
+            Si tienes una propuesta de taller, quieres dar una charla o simplemente
+            necesitas más información sobre las jornadas de cocina tradicional,
+            rellena el formulario y nos pondremos en contacto contigo.
+          </p>
+
+          <ul class="contact-hero__highlights">
+            <li>Propuestas de talleres y demostraciones.</li>
+            <li>Información para inscripciones individuales y en grupo.</li>
+            <li>Colaboraciones con entidades y asociaciones locales.</li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <h2 class="h4 mb-3">Envíanos tu mensaje</h2>
+
+          <form class="contact-form">
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre y apellidos</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="email" name="email" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="tipo" class="form-label">Motivo de contacto</label>
+              <select class="form-select" id="tipo" name="tipo" required>
+                <option value="">Selecciona una opción</option>
+                <option value="taller">Propuesta de taller</option>
+                <option value="charla">Propuesta de charla</option>
+                <option value="info">Información general</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="mensaje" class="form-label">Mensaje</label>
+              <textarea class="form-control" id="mensaje" name="mensaje" rows="4" required></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <small class="text-muted">
+                Te responderemos en un plazo de 2–3 días hábiles.
+              </small>
+              <button type="submit" class="btn btn-primary">
+                Enviar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <img src="./assets/images/logo-jornadas.png" alt="Logo Jornadas de Cocina Tradicional"
+          class="site-footer__logo" />
+
+        <nav class="site-footer__nav" aria-label="Navegación secundaria">
+          <a href="index.html" class="site-footer__link">Inicio</a>
+          <a href="ponentes.html" class="site-footer__link">Ponentes</a>
+          <a href="articulo.html" class="site-footer__link">Artículo</a>
+          <a href="contacto.html" class="site-footer__link">Contacto</a>
+        </nav>
+      </div>
+
+      <nav class="site-footer__social" aria-label="Redes sociales">
+        <a href="#" class="social-link" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="#" class="social-link" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="#" class="social-link" aria-label="Twitter">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+      </nav>
+
+      <p class="site-footer__copy mb-0">
+        &copy; 2025 Ayuntamiento de Toledo · Jornadas de cocina tradicional
+      </p>
+    </div>
+  </footer>
+
+  <script src="./assets/scripts/main.js" type="module"></script>
+</body>
+
+</html>

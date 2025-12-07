@@ -1,0 +1,372 @@
+@layer components {
+  /* ======================
+     COMPONENTES ESPECÍFICOS
+  ============================= */
+
+
+  /* ====================
+     index.html -> Poster principal
+  ================== */
+
+  .poster-wrapper {
+    container-type: inline-size;
+  }
+
+  .poster-wrapper .container {
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+
+  .poster {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 3rem);
+    color: $body-color;
+    background: radial-gradient(circle at top left,
+    rgb(255 183 3 / 10%),
+    transparent 55%),
+      $color-surface;
+    border-radius: rem(24);
+  }
+
+  .poster__badge {
+    align-self: flex-start;
+  }
+
+  .poster__kicker {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+  }
+
+  .poster__heading {
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    line-height: 1.1;
+  }
+
+  .poster__info {
+    max-width: 28rem;
+
+    .poster__dates {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .poster__summary {
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+  }
+
+  .poster__highlight {
+    padding: 1rem 1.25rem;
+    background-color: rgb(0 0 0 / 35%);
+    border-radius: rem(16);
+
+    .poster__list {
+      padding-left: 1.1rem;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  }
+
+  .poster__image {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .poster__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: rem(20);
+  }
+
+  .poster__footer {
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    opacity: 0.8;
+  }
+
+  /*  Layout CSS Grid usando áreas */
+  @supports (display: grid) {
+    .poster {
+      display: grid;
+      grid-template: "badge   image" auto "title   image" auto "info    image" auto "highlight image" auto "footer  footer" auto / minmax(0, 2fr) minmax(0, 1.2fr);
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      align-items: start;
+    }
+
+    .poster__badge {
+      grid-area: badge;
+    }
+
+    .poster__title {
+      grid-area: title;
+    }
+
+    .poster__info {
+      grid-area: info;
+    }
+
+    .poster__highlight {
+      grid-area: highlight;
+    }
+
+    .poster__image {
+      grid-area: image;
+      align-self: stretch;
+    }
+
+    .poster__footer {
+      grid-area: footer;
+      margin-top: 1rem;
+    }
+  }
+
+  /* Container query: versión compacta en contenedor estrecho */
+  @container (max-width: 700px) {
+    .poster {
+      grid-template-areas:
+        "badge"
+        "title"
+        "image"
+        "info"
+        "highlight"
+        "footer";
+      grid-template-columns: 1fr;
+    }
+
+    .poster__image {
+      max-width: 100%;
+    }
+  }
+
+
+  /* ==================================
+    ponentes.html -> Rejilla flex + container query
+  ========================================   */
+
+  .ponentes {
+    background-color: $color-bg;
+  }
+
+  .ponentes-filters {
+    margin-bottom: 1.5rem;
+  }
+
+  .ponentes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    container-type: inline-size;
+  }
+
+  /* Container query: rejilla más densa en anchos grandes */
+  @container (min-width: 900px) {
+    .card-ponente {
+      flex: 1 1 calc(33.33% - 1.5rem);
+      max-width: none;
+    }
+  }
+
+  /* =============
+     articulo.html
+  ================*/
+
+  .article {
+    background-color: $color-bg;
+  }
+
+  .article__content {
+    max-width: 70ch;
+    margin-inline: auto;
+    container-type: inline-size; // tipo de contenedor para container queries
+  }
+
+  .article__header {
+    margin-bottom: 1.5rem;
+  }
+
+  .article__kicker {
+    letter-spacing: 0.12em;
+    opacity: 0.8;
+  }
+
+  .article__title {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    line-height: 1.1;
+  }
+
+  .article__meta {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  /* :where() → agrupamos sin subir especificidad */
+  .article__content :where(h1, h2, h3) {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
+  }
+
+  .article__content p {
+    margin-bottom: 1rem;
+  }
+
+  .article__figure {
+    margin: 1.5rem 0;
+    text-align: center;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: rem(16);
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+  }
+
+  .article__figure--main {
+    margin-bottom: 2rem;
+  }
+
+  .article__quote {
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    background-color: rgb(0 0 0 / 30%);
+    border-inline-start: 4px solid $primary;
+    border-radius: rem(16);
+
+    p {
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+
+    cite {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  }
+
+  .article__content :is(ul, ol) {
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+  }
+
+
+  /* :has() -> resaltamos artículo que contiene blockquote */
+  .article__content:has(.article__quote) {
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid rgb(255 255 255 / 18%);
+  }
+
+  /* Container query -> figura lateral solo en anchos amplios */
+  @container (min-width: 900px) {
+    .article__figure--side {
+      float: right;
+      width: min(40%, 320px);
+      margin: 0 0 1rem 1.5rem;
+      text-align: left;
+    }
+  }
+
+  /* =============
+     contacto.html
+  ================ */
+
+  .contact-hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+
+    /* Fondo con color sRGB + capa en display-p3 */
+    background: radial-gradient(circle at top, rgb(214 40 40 / 35%), transparent 60%),
+      $color-bg;
+
+    @supports (min-height: 100dvh) {
+      min-height: 100dvh;
+    }
+  }
+
+  .contact-hero__container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    /* Este contenedor será el contexto de container queries */
+    container-type: inline-size;
+  }
+
+  .contact-hero__title {
+    font-size: clamp(2rem, 3cqi, 2.8rem);
+    line-height: 1.1;
+
+    /* Color con fallback sRGB y oklch */
+    color: #ffb703;
+    color: oklch(84% 0.16 80deg);
+  }
+
+  .contact-hero__text {
+    max-width: 40rem;
+    opacity: 0.9;
+  }
+
+  /* Fondo con fallback y capa display-p3 */
+  .contact-card {
+    padding: clamp(1.5rem, 4cqi, 3rem);
+
+    /* Override en display-p3 */
+    background:
+      color(display-p3 0.08 0.09 0.12 / 96%);
+
+    /* Fallback sRGB */
+    background-color: #111319;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: rem(24);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 55%);
+  }
+
+
+  .contact-form .form-control,
+  .contact-form .form-select {
+    border-radius: 999px;
+  }
+
+  .contact-form textarea.form-control {
+    border-radius: rem(18);
+  }
+
+  /* Container query: cuando el contenedor es ancho -> 2 columnas */
+  @container (min-width: 900px) {
+    .contact-hero__container {
+      flex-direction: row;
+      gap: min(3rem, 6cqi);
+      align-items: stretch;
+    }
+
+    .contact-hero__content {
+      flex: 1 1 50%;
+    }
+
+    .contact-card {
+      flex: 1 1 45%;
+      align-self: center;
+    }
+  }
+
+}

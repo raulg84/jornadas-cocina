@@ -1,0 +1,28 @@
+// Función Sassn para convertir px a rem
+@function rem($px) {
+  @return ($px / 16) * 1rem;
+}
+
+// Paleta colores de la web
+$color-bg: #0b0b07;
+$color-surface: #181812;
+$color-primary: #d62828;
+$color-secondary: #003049;
+$color-accent: #ffb703;
+
+// Overrides de Bootstrap
+$primary: $color-primary;
+$secondary: $color-secondary;
+$body-bg: $color-bg;
+$body-color: #f8f9fa;
+$border-radius: rem(16);
+$btn-border-radius: 999px;
+
+// Mapa de colores de tema
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+  "accent": $color-accent,
+  "success": #2a9d8f,
+  "danger": #e63946
+);
